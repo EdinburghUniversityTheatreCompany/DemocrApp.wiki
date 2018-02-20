@@ -19,7 +19,7 @@
 
 ```json
 {
-  "auth_request": true,
+  "type": "auth_request",
   "token": "[printed token]",
   "ui-ver": "[version string]" // maybe not necessary
 }
@@ -29,7 +29,7 @@
 
 ```json
 {
-  "auth_response": true,
+  "type": "auth_response",
   "result": "success",
   "client-token": "[token]",
   "voters": {
@@ -52,7 +52,7 @@
 
 ```json
 {
-  "ballot": true,
+  "type": "ballot",
   "ballot_id": "[id]",
   "title": "[ballot title]",
   "desc": "[ballot description]",
@@ -70,7 +70,7 @@
 
 ```json
 {
-  "ballot_form": true,
+  "type": "ballot_form",
   "ballot_id": "[id]",
   "client-token": "[token]",
   "votes": {
@@ -87,7 +87,7 @@
 
 ```json
 {
-  "ballot_receipt": true,
+  "type": "ballot_receipt",
   "ballot_id": "[id]",
   "voter-token": ["[token]", "[token]"]
 }
@@ -99,7 +99,7 @@
 
 ```json
 {
-  "ballot_closed": true,
+  "type": "ballot_closed",
   "ballot_id": "[id]",
   "reason": "[optional reason string]"
 }

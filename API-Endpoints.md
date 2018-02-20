@@ -33,12 +33,10 @@
   "result": "success",
   "client-token": "[token]",
   "voters": {
-    "voter": {
-      "token": "[token]",
+    "[token]": {
       "type": "[primary/proxy]"
     },
-    "voter": {
-      "token": "[token]",
+    "[voter]": {
       "type": "[primary/proxy]"
     }
   },
@@ -59,7 +57,10 @@
   "title": "[ballot title]",
   "desc": "[ballot description]",
   "method": "[ballot method]",
-  "options": ["yes", "no", "abstain"],
+  "options": {
+    "[option1_pk]": "[option1_name]",
+    "[option2_pk]": "[option2_name]"
+  },
   "proxies?": true,
   "timeout": "[timeout]"
 }
@@ -73,9 +74,9 @@
   "ballot_id": "[id]",
   "client-token": "[token]",
   "votes": {
-    "vote": {
-      "voter-token": "[token]",
-      "data": "[data structure specific to vote type]"
+    "[voter-token]": {
+      "[option1_pk]": "[preference_number]"
+      //Just don't send stuff with no preference marks (or in a yes no abs case only send selected)
     }
   },
   "timestamp": "[timestamp]"
@@ -101,30 +102,5 @@
   "ballot_closed": true,
   "ballot_id": "[id]",
   "reason": "[optional reason string]"
-}
-```
-
-## Ballot data structures
-
-**Yes/no/abs**
-
-```json
-"data": {
-  "method": "yesnoabs",
-  "option": "[yes/no/abs]"
-}
-```
-
-**STV**
-
-```json
-"data": {
-  "method": "stv",
-  "options": {
-    "item1": 1,
-    "item2": 2,
-    "item3": 3,
-    "unselecteditem": 0
-  }
 }
 ```

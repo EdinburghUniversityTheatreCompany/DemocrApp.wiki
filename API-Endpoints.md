@@ -1,4 +1,4 @@
-* [POST] `/checktoken` - Sends a token to the api to confirm that it is valid
+* [POST] `/auth` - Sends a token to the api to confirm that it is valid
 
 * [WS] `/cast` - Endpoint to open a web socket / Django channel.
   
@@ -13,19 +13,36 @@
   8. **EITHER:** return to 7 **OR [A]** sends cast to mark session as closed, and terminates web socket.
 
 
-## Client auth request format:
+## Client auth request format: `POST /checktoken`
 
 **Request**
+
+data: Printed token
+
+**Response**
+
+```json
+{
+  "success": true,
+  "client-token": "[client uuid token]",
+  "num-clients": "[number of clients registered with same printed token]",
+  "active-clients?": "[if any other clients are currently using this token]"
+}
+```
+
+Following this the client will open a web socket connection, announcing its client
+ID as follows:
+
+## Websocket initialisation: `WEBSOCKET`
 
 ```json
 {
   "type": "auth_request",
-  "token": "[printed token]",
-  "ui-ver": "[version string]" // maybe not necessary
+  "client-token": "[token]"
 }
 ```
 
-**Response**
+If the client token and printed token match, the API should acknowledge the client:
 
 ```json
 {
@@ -41,12 +58,11 @@
     }
   },
   "meeting-name": "[eg. AGM 2018]",
-  "session-timeout": "[timeout]",
-  "client-no": "[number of clients registered with this printed token]"
+  "session-timeout": "[timeout]"
 }
 ```
 
-## Ballot format:
+## Ballot format: `WEBSOCKET`
 
 **Pushed from API**
 
@@ -104,3 +120,19 @@
   "reason": "[optional reason string]"
 }
 ```
+
+## Other `WEBSOCKET` things
+
+**Forced terminate**
+
+```json
+{
+  "type": "terminate_session",
+  "reason": "[reason]"
+}
+```
+
+In case of:
+  - Server shutdown, unrecoverable error
+  - Connection with same printed token from another client
+  - Token invalidated by manager

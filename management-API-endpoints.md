@@ -8,17 +8,17 @@ GET ROOT_URL/'meeting_id'
 
 ```json
 {
-  'name': '[meeting.name]'
-  'token_sets': {
-     '[token_set.id]': '[tokens-set.authtoken_set.count()]'
-     '[token_set.id]': '[tokens-set.authtoken_set.count()]'
+  "name": "[meeting.name]"
+  "token_sets": {
+     "[token_set.id]": "[tokens-set.authtoken_set.count()]"
+     "[token_set.id]": "[tokens-set.authtoken_set.count()]"
    },
-  'votes': {
-     '[vote.id]': {
-        'name': '[vote.id]'
-        'description': '[vote.description]'
-        'method': '[vote.method]'
-        'state': '[vote.state]'
+  "votes": {
+     "[vote.id]": {
+        "name": "[vote.id]"
+        "description": "[vote.description]"
+        "method": "[vote.method]"
+        "state": "[vote.state]"
       },
    },
 }
@@ -26,12 +26,17 @@ GET ROOT_URL/'meeting_id'
 ### method codes
 
 YES_NO_ABS = "YNA"
+
 STV = "STV"
 
 ### state codes
 
 READY = 'RE'
+
 LIVE = 'LI'
+
 COUNTING = "CO"
+
 NEEDS_TIE_BREAKER = "TI"
+
 CLOSED = "CL"

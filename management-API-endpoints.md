@@ -111,3 +111,11 @@ Post ROOT_URL/'meeting_id'/'vote_id'/break_tie
 "winner_id": "[winner.id]"
 }
 ```
+
+**response**
+
+```json
+{'type': 'success'}
+or
+{'error': 'winner_id was not an option'}
+```

@@ -46,11 +46,13 @@ CLOSED = "CL"
 created votes will start in the ready state
 
 POST to  ROOT_URL/'meeting_id'/new_vote
+```json
 {
 "name": "[new_vote_name]"
 "description": "[new_vote_description]"
 "method": "[new_vote_method]"
 }
+```
 
 ** response **
 

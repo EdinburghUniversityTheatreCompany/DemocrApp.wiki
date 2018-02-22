@@ -1,0 +1,1 @@
+All these actions must be performed by an authenticated user with the 'meeting.can_create' permission (permission system likely to change in future)

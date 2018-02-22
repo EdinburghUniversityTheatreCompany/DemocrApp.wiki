@@ -66,3 +66,14 @@ OR
 "error": "bad method code"
 }
 ```
+## Open Vote
+
+Get  ROOT_URL/'meeting_id'/'vote_id'/open_vote
+
+** response **
+
+```json
+{
+"type": "success",
+}
+```

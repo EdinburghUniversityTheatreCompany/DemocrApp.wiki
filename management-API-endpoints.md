@@ -115,7 +115,7 @@ Post ROOT_URL/'meeting_id'/'vote_id'/break_tie
 **response**
 
 ```json
-{'type': 'success'}
+{"type": "success"}
 or
-{'error': 'winner_id was not an option'}
+{"error": "winner_id was not an option"}
 ```

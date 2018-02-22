@@ -40,3 +40,27 @@ COUNTING = "CO"
 NEEDS_TIE_BREAKER = "TI"
 
 CLOSED = "CL"
+
+## Create Vote
+
+created votes will start in the ready state
+
+POST to  ROOT_URL/'meeting_id'/new_vote
+{
+"name": "[new_vote_name]"
+"description": "[new_vote_description]"
+"method": "[new_vote_method]"
+}
+
+** response **
+
+```json
+{
+"type": "success",
+"vote_id": "[new_vote.id]",
+}
+OR
+{
+"error": "bad method code"
+}
+```

@@ -24,7 +24,7 @@ data: Printed token
 ```json
 {
   "success": true,
-  "client-token": "[client uuid token]",
+  "session-token": "[client session uuid token]",
   "num-clients": "[number of clients registered with same printed token]",
   "active-clients?": "[if any other clients are currently using this token]"
 }
@@ -38,7 +38,7 @@ ID as follows:
 ```json
 {
   "type": "auth_request",
-  "client-token": "[token]"
+  "session-token": "[token]"
 }
 ```
 
@@ -48,7 +48,7 @@ If the client token and printed token match, the API should acknowledge the clie
 {
   "type": "auth_response",
   "result": "success",
-  "client-token": "[token]",
+  "session-token": "[token]",
   "voters": {
     "[token]": {
       "type": "[primary/proxy]"
@@ -58,7 +58,7 @@ If the client token and printed token match, the API should acknowledge the clie
     }
   },
   "meeting-name": "[eg. AGM 2018]",
-  "session-timeout": "[timeout]"
+  "booted": false,
 }
 ```
 
@@ -88,7 +88,7 @@ If the client token and printed token match, the API should acknowledge the clie
 {
   "type": "ballot_form",
   "ballot_id": "[id]",
-  "client-token": "[token]",
+  "session-token": "[token]",
   "votes": {
     "[voter-token]": {
       "[option1_pk]": "[preference_number]"
@@ -136,3 +136,23 @@ In case of:
   - Server shutdown, unrecoverable error
   - Connection with same printed token from another client
   - Token invalidated by manager
+
+**Alive Polling**
+
+Pushed from API
+
+```json
+{
+  "type": "ping",
+  "session-token": "[expected session token]"
+}
+```
+
+Response from client
+
+```json
+{
+  "type": "pong",
+  "session-match": true
+}
+```

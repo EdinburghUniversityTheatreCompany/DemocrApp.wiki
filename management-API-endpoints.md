@@ -77,3 +77,37 @@ Get  ROOT_URL/'meeting_id'/'vote_id'/open_vote
 "type": "success",
 }
 ```
+
+## Break Tie
+
+(please consult a designated stalemate associate)
+
+Get ROOT_URL/'meeting_id'/'vote_id'/break_tie
+
+**response**
+
+if vote needs tie breaker
+```json
+{
+"type": "tied_options",
+"options": {
+  "[tied_option_id]": {
+    "name": "[tied_option_name}"
+    }
+  }
+}
+```
+
+otherwise
+
+```json
+{"type": "designated stalemate associate un needed"}
+```
+
+Post ROOT_URL/'meeting_id'/'vote_id'/break_tie
+
+```json
+{
+"winner_id": "[winner.id]"
+}
+```

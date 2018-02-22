@@ -8,17 +8,17 @@ GET ROOT_URL/'meeting_id'
 
 ```json
 {
-  "name": "[meeting.name]"
+  "name": "[meeting.name]",
   "token_sets": {
-     "[token_set.id]": "[tokens-set.authtoken_set.count()]"
-     "[token_set.id]": "[tokens-set.authtoken_set.count()]"
+     "[token_set.id]": "[tokens-set.authtoken_set.count()]",
+     "[token_set.id]": "[tokens-set.authtoken_set.count()]",
    },
   "votes": {
      "[vote.id]": {
-        "name": "[vote.id]"
-        "description": "[vote.description]"
-        "method": "[vote.method]"
-        "state": "[vote.state]"
+        "name": "[vote.id]",
+        "description": "[vote.description]",
+        "method": "[vote.method]",
+        "state": "[vote.state]",
       },
    },
 }

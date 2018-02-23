@@ -147,22 +147,13 @@ In case of:
   - Connection with same printed token from another client
   - Token invalidated by manager
 
-**Alive Polling**
+**Announcements**
 
 Pushed from API
 
 ```json
 {
-  "type": "ping",
-  "session-token": "[expected session token]"
-}
-```
-
-Response from client
-
-```json
-{
-  "type": "pong",
-  "session-match": true
+  "type": "announcement",
+  "message": "[message]"
 }
 ```

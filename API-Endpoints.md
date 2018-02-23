@@ -62,6 +62,16 @@ If the client token and printed token match, the API should acknowledge the clie
 }
 ```
 
+or
+
+```json
+{
+  "type": "auth_response",
+  "result": "failure",
+  "reason": "[reason]"
+}
+```
+
 ## Ballot format: `WEBSOCKET`
 
 **Pushed from API**

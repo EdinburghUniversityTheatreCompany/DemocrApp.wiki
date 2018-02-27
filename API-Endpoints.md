@@ -87,8 +87,8 @@ or
     "[option1_pk]": "[option1_name]",
     "[option2_pk]": "[option2_name]"
   },
-  "proxies?": true,
-  "timeout": "[timeout]"
+  "proxies": true,
+  "existing_ballots": "[True/False]"
 }
 ```
 

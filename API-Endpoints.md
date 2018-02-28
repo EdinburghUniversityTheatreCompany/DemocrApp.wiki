@@ -49,13 +49,14 @@ If the client token and printed token match, the API should acknowledge the clie
   "type": "auth_response",
   "result": "success",
   "session-token": "[token]",
-  "voters": {
-    "[token]": {
+  "voters": [
+    {"token": "[token]"
       "type": "[primary/proxy]"
     },
-    "[voter]": {
+    {"token": "[token]" 
       "type": "[primary/proxy]"
-    }
+    },
+    ]
   },
   "meeting-name": "[eg. AGM 2018]",
   "booted": false,

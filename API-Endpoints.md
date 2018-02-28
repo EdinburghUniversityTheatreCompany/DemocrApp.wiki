@@ -84,10 +84,12 @@ or
   "title": "[ballot title]",
   "desc": "[ballot description]",
   "method": "[ballot method]",
-  "options": {
-    "[option1_pk]": "[option1_name]",
-    "[option2_pk]": "[option2_name]"
-  },
+  "options": [
+    {"id": "[option1_pk]",
+     "name": "[option1_name]"},
+    {"id": "[option2_pk]",
+     "name": "[option2_name]"},
+  ],
   "proxies": true,
   "existing_ballots": "[True/False]"
 }
